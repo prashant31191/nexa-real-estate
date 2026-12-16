@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa Real-estate Broker | Luxury Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(217, 119, 6, 0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.85)),
+                  url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 6rem 5% 5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin: 0 auto;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid var(--accent);
+      color: #fbbf24;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Section Containers */
+    section {
+      padding: 4.5rem 5%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Properties Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .price-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .type-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.8rem 0 1.2rem;
+    }
+
+    .feature-chip {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-sm {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .btn-map {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .btn-map:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-select {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-select:hover {
+      background: var(--accent);
+    }
+
+    /* Contact & Location + Enquiry Split */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .info-box, .enquiry-box {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .info-item {
+      margin-bottom: 1.2rem;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .info-item span, .info-item a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      border-radius: 12px;
+      margin-top: 1rem;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .preview-box {
+      background: #f0fdf4;
+      border: 1px dashed #86efac;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #166534;
+      margin-bottom: 1.2rem;
+      white-space: pre-line;
+    }
+
+    .btn-send-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-email {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-email:hover {
+      background: #334155;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 820px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      nav a:not(.nav-cta) { display: none; }
+      .btn-send-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand" id="nav-brand">Nexa <span>Real-estate</span></div>
+    <nav>
+      <a href="#properties">Properties</a>
+      <a href="#contact">Office & Map</a>
+      <a href="#enquiry" class="nav-cta">Send Enquiry</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-content">
+      <span class="badge">Verified Listings &bull; Direct Broker Support</span>
+      <h1 id="hero-title">Nexa Real-estate Broker</h1>
+      <p id="hero-tagline">Curated Luxury Homes, Commercial Spaces & Prime Plots</p>
+      <div class="hero-actions">
+        <a href="#properties" class="btn btn-primary">Explore Properties</a>
+        <a href="#enquiry" class="btn btn-outline">Quick Property Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Properties Section -->
+  <section id="properties">
+    <div class="section-header reveal">
+      <h2>Featured Properties</h2>
+      <p>Live catalog automatically synced from our property directory</p>
+    </div>
+
+    <div class="filter-bar reveal" id="filter-bar">
+      <button class="filter-btn active" data-filter="All">All Properties</button>
+      <button class="filter-btn" data-filter="Apartment">Apartments</button>
+      <button class="filter-btn" data-filter="Villa">Villas</button>
+      <button class="filter-btn" data-filter="Commercial">Commercial</button>
+    </div>
+
+    <div class="grid" id="property-grid">
+      <!-- Cards injected dynamically from properties.json -->
+    </div>
+  </section>
+
+  <!-- Location, Contact & Predefined Enquiry Section -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <h2>Location, Contact & Instant Enquiry</h2>
+      <p>Select a property below to generate and send a predefined enquiry message</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Broker Contact & Map -->
+      <div class="info-box reveal">
+        <h3 style="margin-bottom: 1.2rem; color: var(--primary);">Broker Office Details</h3>
+        <div class="info-item">
+          <strong>Agency Name</strong>
+          <span id="broker-name">Nexa Real-estate Broker</span>
+        </div>
+        <div class="info-item">
+          <strong>Office Address</strong>
+          <span id="broker-address">Loading address...</span>
+        </div>
+        <div class="info-item">
+          <strong>Direct Phone</strong>
+          <a id="broker-phone" href="#">Loading...</a>
+        </div>
+        <div class="info-item">
+          <strong>Email Address</strong>
+          <a id="broker-email" href="#">Loading...</a>
+        </div>
+        <iframe id="broker-map" class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Enquiry Form -->
+      <div class="enquiry-box reveal" id="enquiry">
+        <h3 style="margin-bottom: 1.2rem; color: var(--primary);">Send Property Enquiry</h3>
+        
+        <div class="form-group">
+          <label for="property-select">Select Property *</label>
+          <select id="property-select" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="user-name">Your Full Name *</label>
+          <input type="text" id="user-name" class="form-control" placeholder="e.g., Rahul Sharma" required />
+        </div>
+
+        <div class="form-group">
+          <label for="user-phone">Your Contact Number *</label>
+          <input type="tel" id="user-phone" class="form-control" placeholder="e.g., +91 98250 XXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="visit-type">Preferred Action</label>
+          <select id="visit-type" class="form-control">
+            <option value="Schedule a Site Visit">Schedule a Site Visit</option>
+            <option value="Request Brochure & Floor Plan">Request Brochure & Floor Plan</option>
+            <option value="Ask for Best Price / Callback">Ask for Best Price / Callback</option>
+          </select>
+        </div>
+
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">Auto-Generated Message Preview:</label>
+        <div class="preview-box" id="message-preview"></div>
+
+        <div class="btn-send-group">
+          <button type="button" id="send-whatsapp" class="btn btn-whatsapp">Send via WhatsApp</button>
+          <button type="button" id="send-email" class="btn btn-email">Send via Email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> <span id="footer-brand">Nexa Real-estate Broker</span>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let appData = { broker: {}, properties: [] };
+
+    // Scroll reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fetch JSON with cache-busting so updates reflect immediately
+    async function loadSiteData() {
+      try {
+        const res = await fetch(`./properties.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error('Failed to load properties.json');
+        appData = await res.json();
+        populateBrokerInfo();
+        renderProperties('All');
+        populateDropdown();
+        updateMessagePreview();
+      } catch (err) {
+        document.getElementById('property-grid').innerHTML = `
+          <p style="grid-column:1/-1; text-align:center; color:#dc2626; font-weight:600;">
+            Unable to load properties.json. Make sure both index.html and properties.json are in the same folder and served over HTTP/HTTPS.
+          </p>`;
+        console.error(err);
+      }
+    }
+
+    function populateBrokerInfo() {
+      const b = appData.broker;
+      document.getElementById('hero-title').textContent = b.name;
+      document.getElementById('hero-tagline').textContent = b.tagline;
+      document.getElementById('broker-name').textContent = b.name;
+      document.getElementById('footer-brand').textContent = b.name;
+      document.getElementById('broker-address').textContent = b.officeAddress;
+
+      const phoneEl = document.getElementById('broker-phone');
+      phoneEl.textContent = b.phone;
+      phoneEl.href = `tel:${b.phone.replace(/\s+/g, '')}`;
+
+      const emailEl = document.getElementById('broker-email');
+      emailEl.textContent = b.email;
+      emailEl.href = `mailto:${b.email}`;
+
+      if (b.mapEmbedUrl) {
+        document.getElementById('broker-map').src = b.mapEmbedUrl;
+      }
+    }
+
+    function renderProperties(filterType) {
+      const grid = document.getElementById('property-grid');
+      const filtered = filterType === 'All'
+        ? appData.properties
+        : appData.properties.filter(p => p.type.toLowerCase() === filterType.toLowerCase());
+
+      grid.innerHTML = filtered.map((prop, index) => `
+        <article class="card reveal" style="transition-delay: ${index * 80}ms">
+          <div class="card-img-wrap">
+            <img src="${prop.image}" alt="${prop.name}" loading="lazy" />
+            <span class="type-tag">${prop.type}</span>
+            <span class="price-tag">${prop.price}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${prop.name}</h3>
+            <div class="card-meta">📍 ${prop.address}, ${prop.location}</div>
+            <div class="card-meta">📐 Area: ${prop.area} &bull; 📞 ${prop.contact}</div>
+            <div class="features">
+              ${prop.features.map(f => `<span class="feature-chip">${f}</span>`).join('')}
+            </div>
+            <div class="card-footer">
+              <a href="${prop.mapLink}" target="_blank" rel="noopener" class="btn btn-sm btn-map">View Map</a>
+              <button type="button" class="btn btn-sm btn-select" onclick="selectPropertyForEnquiry('${prop.id}')">Enquire Now</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('#property-grid .reveal').forEach(el => observer.observe(el));
+    }
+
+    function populateDropdown() {
+      const select = document.getElementById('property-select');
+      select.innerHTML = appData.properties.map(p =>
+        `<option value="${p.id}">${p.name} — ${p.location} (${p.price})</option>`
+      ).join('');
+    }
+
+    // Jump from property card straight to enquiry form with that property pre-selected
+    window.selectPropertyForEnquiry = function(propId) {
+      const select = document.getElementById('property-select');
+      select.value = propId;
+      updateMessagePreview();
+      document.getElementById('enquiry').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function buildEnquiryMessage() {
+      const propId = document.getElementById('property-select').value;
+      const prop = appData.properties.find(p => p.id === propId) || appData.properties[0];
+      const userName = document.getElementById('user-name').value.trim() || '[Your Name]';
+      const userPhone = document.getElementById('user-phone').value.trim() || '[Your Phone]';
+      const action = document.getElementById('visit-type').value;
+
+      if (!prop) return '';
+
+      return `Hello ${appData.broker.name},
+I am interested in the following property:
+• Property: ${prop.name} (${prop.id})
+• Location: ${prop.address}, ${prop.location}
+• Listed Price: ${prop.price}
+• Request: ${action}
+
+My Details:
+• Name: ${userName}
+• Contact: ${userPhone}`;
+    }
+
+    function updateMessagePreview() {
+      document.getElementById('message-preview').textContent = buildEnquiryMessage();
+    }
+
+    // Filter button clicks
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderProperties(e.target.dataset.filter);
+    });
+
+    // Live preview updates
+    ['property-select', 'user-name', 'user-phone', 'visit-type'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateMessagePreview);
+      document.getElementById(id).addEventListener('change', updateMessagePreview);
+    });
+
+    // Send via WhatsApp with predefined text
+    document.getElementById('send-whatsapp').addEventListener('click', () => {
+      const msg = encodeURIComponent(buildEnquiryMessage());
+      const waNumber = appData.broker.whatsapp.replace(/\D/g, '');
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank');
+    });
+
+    // Send via Email with predefined subject & body
+    document.getElementById('send-email').addEventListener('click', () => {
+      const propId = document.getElementById('property-select').value;
+      const prop = appData.properties.find(p => p.id === propId);
+      const subject = encodeURIComponent(`Property Enquiry: ${prop ? prop.name : 'Listing'} (${prop ? prop.location : ''})`);
+      const body = encodeURIComponent(buildEnquiryMessage());
+      window.location.href = `mailto:${appData.broker.email}?subject=${subject}&body=${body}`;
+    });
+
+    loadSiteData();
+  </script>
+</body>
+</html>
