@@ -1,0 +1,65 @@
+{
+  "broker": {
+    "name": "Nexa Real-estate Broker",
+    "tagline": "Curated Luxury Homes, Commercial Spaces & Prime Plots",
+    "phone": "+91 98765 43210",
+    "whatsapp": "919876543210",
+    "email": "contact@nexarealestate.in",
+    "officeAddress": "402, Titanium Square, SG Highway, Bodakdev, Ahmedabad, Gujarat 380054",
+    "mapEmbedUrl": "https://www.google.com/maps?q=SG+Highway+Ahmedabad&output=embed"
+  },
+  "properties": [
+    {
+      "id": "NX-101",
+      "name": "Skyline 4BHK Penthouse",
+      "type": "Apartment",
+      "price": "₹2.45 Cr",
+      "area": "3,450 sq.ft",
+      "address": "Sindhu Bhavan Road, Bodakdev",
+      "location": "Ahmedabad",
+      "mapLink": "https://maps.google.com/?q=Sindhu+Bhavan+Road+Ahmedabad",
+      "contact": "+91 98765 43210",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      "features": ["4 BHK", "Private Terrace", "2 Covered Parking"]
+    },
+    {
+      "id": "NX-102",
+      "name": "Emerald Green Luxury Villa",
+      "type": "Villa",
+      "price": "₹4.10 Cr",
+      "area": "5,200 sq.ft",
+      "address": "Bopal-Ambli Road, Ambli",
+      "location": "Ahmedabad",
+      "mapLink": "https://maps.google.com/?q=Ambli+Bopal+Road+Ahmedabad",
+      "contact": "+91 98765 43210",
+      "image": "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80",
+      "features": ["5 BHK", "Private Garden", "Clubhouse Access"]
+    },
+    {
+      "id": "NX-103",
+      "name": "Nexa Corporate Hub Office",
+      "type": "Commercial",
+      "price": "₹1.35 Cr",
+      "area": "1,850 sq.ft",
+      "address": "Prahlad Nagar Corporate Road",
+      "location": "Ahmedabad",
+      "mapLink": "https://maps.google.com/?q=Prahlad+Nagar+Ahmedabad",
+      "contact": "+91 98765 43211",
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      "features": ["Furnished", "24/7 Security", "Metro Connectivity"]
+    },
+    {
+      "id": "NX-104",
+      "name": "Serene Riverfront 3BHK",
+      "type": "Apartment",
+      "price": "₹1.15 Cr",
+      "area": "2,100 sq.ft",
+      "address": "Ashram Road, Near Riverfront",
+      "location": "Ahmedabad",
+      "mapLink": "https://maps.google.com/?q=Sabarmati+Riverfront+Ahmedabad",
+      "contact": "+91 98765 43212",
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+      "features": ["3 BHK", "River View", "Gym & Pool"]
+    }
+  ]
+}
